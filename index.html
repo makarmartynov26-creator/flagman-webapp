@@ -582,22 +582,22 @@ body.dock-on .dock{transform:none;pointer-events:auto}
 
 <script type="application/json" id="catalog">
 {"modules":{
-"core_bot":{"name":"Ядро бота: SPA-навигация, роли, админка","min":30000,"max":45000,"days":5,"requires":[]},
-"roles_cabinets":{"name":"Кабинеты Руководитель / Менеджер / Клиент","min":60000,"max":100000,"days":7,"requires":["core_bot"]},
-"ai_qualifier":{"name":"ИИ-квалификатор заявок 24/7","min":25000,"max":40000,"days":4,"requires":["core_bot"]},
-"ai_manager_rag":{"name":"ИИ-менеджер с базой знаний и передачей человеку","min":90000,"max":150000,"days":10,"requires":["core_bot"],"status":"pilot"},
-"catalog_miniapp":{"name":"Mini App: каталог и корзина","min":60000,"max":90000,"days":8,"requires":["core_bot"]},
-"premium_miniapp":{"name":"Премиум Mini App под бренд (CodeBlocks + backend)","min":80000,"max":160000,"days":8,"requires":["core_bot"],"status":"pilot"},
-"payments":{"name":"Оплата ЮKassa + статусы","min":15000,"max":25000,"days":2,"requires":["core_bot"]},
-"subscription_billing":{"name":"Абонплата, напоминания, паузы, лицензия","min":50000,"max":90000,"days":5,"requires":["payments"]},
-"crm_sync":{"name":"Передача сделок в amoCRM/Bitrix24","min":20000,"max":35000,"days":3,"requires":["core_bot"]},
-"moysklad_sync":{"name":"Остатки и заказы МойСклад","min":35000,"max":60000,"days":5,"requires":["core_bot"],"status":"pilot"},
-"onec_sync":{"name":"1С (УТ / ERP / Фреш): заказы, остатки, документы","min":180000,"max":450000,"days":20,"requires":["core_bot"],"status":"pilot"},
-"marketplace_sync":{"name":"Wildberries / Ozon / Яндекс Маркет","min":120000,"max":280000,"days":12,"requires":["core_bot"],"status":"pilot"},
-"broadcasts":{"name":"Рассылки с сегментами и дожим-серии","min":40000,"max":80000,"days":4,"requires":["core_bot"]},
-"analytics_panel":{"name":"Воронка, UTM, панель владельца","min":70000,"max":140000,"days":7,"requires":["core_bot"]},
-"owner_daily_report":{"name":"Отчёт собственнику в 9:00","min":10000,"max":18000,"days":1,"requires":["core_bot"]},
-"security_152":{"name":"Пакет 152-ФЗ: согласия, сроки хранения, аудит","min":40000,"max":90000,"days":4,"requires":["core_bot"],"status":"pilot"}
+"core_bot":{"name":"Ядро бота: SPA-навигация, роли, админка","min":30000,"max":38000,"days":5,"requires":[]},
+"roles_cabinets":{"name":"Кабинеты Руководитель / Менеджер / Клиент","min":12000,"max":26000,"days":7,"requires":["core_bot"]},
+"ai_qualifier":{"name":"ИИ-квалификатор заявок 24/7","min":3000,"max":18000,"days":4,"requires":["core_bot"]},
+"ai_manager_rag":{"name":"ИИ-менеджер с базой знаний и передачей человеку","min":18000,"max":36000,"days":10,"requires":["core_bot"],"status":"pilot"},
+"catalog_miniapp":{"name":"Mini App: каталог и корзина","min":14000,"max":30000,"days":8,"requires":["core_bot"]},
+"premium_miniapp":{"name":"Премиум Mini App под бренд (CodeBlocks + backend)","min":18000,"max":35000,"days":8,"requires":["core_bot"],"status":"pilot"},
+"payments":{"name":"Оплата ЮKassa + статусы","min":6000,"max":12000,"days":2,"requires":["core_bot"]},
+"subscription_billing":{"name":"Абонплата, напоминания, паузы, лицензия","min":14000,"max":25000,"days":5,"requires":["payments"]},
+"crm_sync":{"name":"Передача сделок в amoCRM/Bitrix24","min":5000,"max":12000,"days":3,"requires":["core_bot"]},
+"moysklad_sync":{"name":"Остатки и заказы МойСклад","min":8000,"max":20000,"days":5,"requires":["core_bot"],"status":"pilot"},
+"onec_sync":{"name":"1С (УТ / ERP / Фреш): заказы, остатки, документы","min":45000,"max":75000,"days":20,"requires":["core_bot"],"status":"pilot"},
+"marketplace_sync":{"name":"Wildberries / Ozon / Яндекс Маркет","min":30000,"max":50000,"days":12,"requires":["core_bot"],"status":"pilot"},
+"broadcasts":{"name":"Рассылки с сегментами и дожим-серии","min":5000,"max":14000,"days":4,"requires":["core_bot"]},
+"analytics_panel":{"name":"Воронка, UTM, панель владельца","min":10000,"max":28000,"days":7,"requires":["core_bot"]},
+"owner_daily_report":{"name":"Отчёт собственнику в 9:00","min":2000,"max":9000,"days":1,"requires":["core_bot"]},
+"security_152":{"name":"Пакет 152-ФЗ: согласия, сроки хранения, аудит","min":17000,"max":25000,"days":4,"requires":["core_bot"],"status":"pilot"}
 },
 "packages":{
 "start":["core_bot","ai_qualifier","owner_daily_report"],
