@@ -253,8 +253,9 @@ h2{margin:0 0 8px;font-size:clamp(26px,6.6vw,34px);line-height:1.15;font-weight:
 .bd li.sum b{color:var(--gold);font-size:18px}
 .chartcard{padding:18px 16px 16px}
 #chart{display:block;width:100%;height:auto}
-#chart .axis-label{fill:var(--muted);font-family:inherit;font-size:14px}
-#chart .pay-label{fill:var(--ink);font-family:inherit;font-size:14px;font-weight:800;paint-order:stroke;stroke:#0B0C0F;stroke-linejoin:round;stroke-width:3px}
+#chart .axis-label{fill:var(--muted);font-family:inherit;font-size:16px}
+#chart .pay-label{fill:var(--ink);font-family:inherit;font-size:16px;font-weight:800;paint-order:stroke;stroke:#0B0C0F;stroke-linejoin:round;stroke-width:3px}
+#chart .inv-label{fill:var(--ink);font-family:inherit;font-size:16px;font-weight:700;paint-order:stroke;stroke:#0B0C0F;stroke-linejoin:round;stroke-width:3px}
 .chart-total{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:12px 0 0;font-size:16px;line-height:1.4}
 .chart-total strong{color:var(--gold);font-size:18px;white-space:nowrap}
 .note{margin:10px 0 0;font-size:16px;line-height:1.45;color:var(--muted)}
@@ -562,9 +563,12 @@ body.dock-on .dock{transform:none;pointer-events:auto}
                         <g id="chartYLabels"></g>
                         <g id="chartXLabels"></g>
                         <text id="payLabel" class="pay-label" visibility="hidden"></text>
+                        <circle id="startDot" r="4.5" fill="#F4F0E6" stroke="#E3B95B" stroke-width="2" cx="84" cy="184" visibility="hidden"></circle>
+                        <text id="invLabel" class="inv-label" visibility="hidden"></text>
+                        <text id="zeroTitle" class="inv-label" visibility="hidden"></text>
                     </svg>
                     <p class="chart-total"><span>Чистая выгода за 12 мес.</span><strong id="chartYear">—</strong></p>
-                    <p class="note">По горизонтали — месяцы, по вертикали — накопленный эффект за вычетом вложений. Пересечение пунктирной линии 0 ₽ показывает срок окупаемости.</p>
+                    <p class="note">По горизонтали — месяцы, по вертикали — накопленный эффект за вычетом вложений. Пересечение пунктирной линии («Выход в плюс», 0 ₽) показывает срок окупаемости; низняя точка старта — сумма ваших вложений.</p>
                 </div>
                 <p class="disclaimer">Это примерный расчёт по вашим цифрам, не гарантия результата. Точный состав и цену покажет разбор вашего процесса.</p>
             </div>
@@ -800,7 +804,8 @@ function paybackMonths(c,l){c=+c;l=+l;return Number.isFinite(c)&&Number.isFinite
     var plot = $('#plot'), area = $('#area'), zeroLine = $('#costLine'), dot = $('#dot');
     var grid = $('#chartGrid'), xLabels = $('#chartXLabels'), yLabels = $('#chartYLabels');
     var payLabel = $('#payLabel'), chartYear = $('#chartYear');
-    var W = 360, H = 224, PL = 84, PR = 12, PT = 18, PB = 40, baseY = H - PB;
+    var invLabel = $('#invLabel'), zeroTitle = $('#zeroTitle'), startDot = $('#startDot');
+    var W = 360, H = 224, PL = 98, PR = 12, PT = 18, PB = 40, baseY = H - PB;
 
     function sameSet(a, b) { return a.length === b.length && a.every(function (x) { return b.indexOf(x) >= 0; }); }
     function detectPkg() {
@@ -910,6 +915,15 @@ function paybackMonths(c,l){c=+c;l=+l;return Number.isFinite(c)&&Number.isFinite
             payLabel.setAttribute('y', y0 > PT + 34 ? y0 - 11 : y0 + 20);
             payLabel.setAttribute('text-anchor', anchor); payLabel.setAttribute('visibility', 'visible');
         } else { dot.setAttribute('visibility', 'hidden'); payLabel.setAttribute('visibility', 'hidden'); }
+        if (!(r.price > 0)) { startDot.setAttribute('visibility', 'hidden'); invLabel.setAttribute('visibility', 'hidden'); zeroTitle.setAttribute('visibility', 'hidden'); return; }
+        var yStart = Y(-r.price);
+        startDot.setAttribute('cx', X(0).toFixed(1)); startDot.setAttribute('cy', yStart.toFixed(1)); startDot.setAttribute('visibility', 'visible');
+        invLabel.textContent = 'Вложения: ' + rub(r.price);
+        invLabel.setAttribute('x', PL + 40); invLabel.setAttribute('y', (yStart - 9).toFixed(1));
+        invLabel.setAttribute('text-anchor', 'start'); invLabel.setAttribute('visibility', 'visible');
+        zeroTitle.textContent = 'Выход в плюс (окупаемость)';
+        zeroTitle.setAttribute('x', W - PR); zeroTitle.setAttribute('y', (y0 > PT + 34 ? y0 + 16 : y0 - 7).toFixed(1));
+        zeroTitle.setAttribute('text-anchor', 'end'); zeroTitle.setAttribute('visibility', 'visible');
     }
     function bump(el) {
         if (reduce) return;
