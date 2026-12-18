@@ -71,8 +71,8 @@ header.wrap{padding-top:22px}
 .tab:hover{border-color:rgba(227,185,91,.45)}
 .tab:active{transform:scale(.97)}
 .tab[aria-selected="true"]{background:var(--gold);border-color:var(--gold);color:#1A1306}
-main{padding-top:32px;padding-bottom:calc(168px + env(safe-area-inset-bottom))}
-.view{display:none}
+main{padding-top:32px;padding-bottom:0}
+.view{display:none;padding-bottom:calc(130px + env(safe-area-inset-bottom))}
 .view.on{display:block}
 .view.on>*{animation:rise .5s cubic-bezier(.2,.7,.2,1) both}
 .view.on>*:nth-child(2){animation-delay:.05s}
@@ -142,6 +142,13 @@ h2{margin:0 0 8px;font-size:clamp(26px,6.6vw,34px);line-height:1.15;font-weight:
 .stat.big .ico{width:64px;height:64px;flex:0 0 64px;border-radius:20px}
 .stat.big .num{font-size:clamp(44px,13vw,64px);line-height:1;letter-spacing:-.03em;background:linear-gradient(100deg,#F6DB95,var(--gold) 50%,#B98626);-webkit-background-clip:text;background-clip:text;color:transparent}
 .stat.big .cap{font-size:17px;color:var(--ink)}
+.trust{grid-column:1/-1;margin-top:8px;padding-top:24px;border-top:1px solid var(--line)}
+.trust h2{margin:0 0 8px;font-size:24px;line-height:1.25}
+.trust-intro{max-width:760px;margin:0 0 16px;color:var(--muted);font-size:16px;line-height:1.5}
+.trust-list{display:grid;grid-template-columns:1fr;gap:14px;margin:0;padding:0;list-style:none}
+.trust-list li{padding-left:12px;border-left:2px solid rgba(227,185,91,.7)}
+.trust-list strong{display:block;margin:0 0 4px;color:var(--ink);font-size:16px}
+.trust-list span{display:block;color:var(--muted);font-size:16px;line-height:1.45}
 .roles{display:grid;gap:10px;margin-bottom:16px}
 .role{
     display:flex;align-items:center;gap:14px;width:100%;min-height:64px;padding:10px 14px;text-align:left;cursor:pointer;
@@ -246,6 +253,10 @@ h2{margin:0 0 8px;font-size:clamp(26px,6.6vw,34px);line-height:1.15;font-weight:
 .bd li.sum b{color:var(--gold);font-size:18px}
 .chartcard{padding:18px 16px 16px}
 #chart{display:block;width:100%;height:auto}
+#chart .axis-label{fill:var(--muted);font-family:inherit;font-size:14px}
+#chart .pay-label{fill:var(--ink);font-family:inherit;font-size:14px;font-weight:800;paint-order:stroke;stroke:#0B0C0F;stroke-linejoin:round;stroke-width:3px}
+.chart-total{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:12px 0 0;font-size:16px;line-height:1.4}
+.chart-total strong{color:var(--gold);font-size:18px;white-space:nowrap}
 .note{margin:10px 0 0;font-size:16px;line-height:1.45;color:var(--muted)}
 .disclaimer{margin:18px 0;font-size:16px;line-height:1.45;color:var(--muted)}
 .case .t{margin:0 0 4px;font-size:20px;font-weight:700}
@@ -261,6 +272,7 @@ body.dock-on .dock{transform:none;pointer-events:auto}
 @media (min-width:900px){
     .wrap{max-width:1040px}
     .view.on.split{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+    .trust-list{grid-template-columns:repeat(2,minmax(0,1fr))}
     .hero-art{margin:0}
     .pkgs{grid-template-columns:repeat(4,minmax(0,1fr))}
     .sol.feature{grid-column:1/-1}
@@ -371,6 +383,17 @@ body.dock-on .dock{transform:none;pointer-events:auto}
                 </div>
             </div>
         </div>
+        <section class="trust" aria-labelledby="trustTitle">
+            <h2 id="trustTitle">Гарантии, безопасность и сертификат</h2>
+            <p class="trust-intro">До начала работ обсуждаем состав решения, порядок обработки данных, цену и критерии приёмки. Никаких обязательств продолжать после пилота.</p>
+            <ul class="trust-list">
+                <li><strong>Правовое поле и 152-ФЗ</strong><span>Работаем в правовом поле РФ и проектируем обработку персональных данных с учётом 152-ФЗ: заранее определяем цели, состав данных, сроки хранения и роли сторон. Конкретную схему фиксируем в договоре.</span></li>
+                <li><strong>Хранение и доступ</strong><span>Для проекта выбираем защищённую инфраструктуру с размещением в РФ; доступ получают только участники проекта. Внешние сервисы, включая ИИ-провайдеров, и передаваемые им данные согласуем заранее; вне согласованной схемы третьим лицам данные не передаём.</span></li>
+                <li><strong>Договор, этапы и чек</strong><span>До старта фиксируем этапы, стоимость и критерии приёмки. Договор и чек оформляются по согласованной схеме расчётов.</span></li>
+                <li><strong>Пилот без переплат</strong><span>Пилот — отдельный этап с заранее согласованными критериями. После его приёмки можно остановиться без оплаты следующих этапов; они запускаются только по отдельному согласованию.</span></li>
+                <li><strong>Официальный сертификат основателя</strong><span>Квалификация подтверждена официальным документом. Скан сертификата можно открыть в Telegram-боте в разделе «Об основателе».</span></li>
+            </ul>
+        </section>
     </section>
 
     <section class="view" id="build" role="tabpanel" aria-label="Конструктор решения">
@@ -528,15 +551,20 @@ body.dock-on .dock{transform:none;pointer-events:auto}
         <div class="calc-layout" style="margin-top:14px">
             <div>
                 <div class="card chartcard">
-                    <svg id="chart" viewBox="0 0 320 160" role="img" aria-label="График накопленного эффекта за вычетом вложений за двенадцать месяцев">
+                    <svg id="chart" viewBox="0 0 360 224" role="img" aria-label="График накопленного эффекта за вычетом вложений за двенадцать месяцев">
                         <defs><linearGradient id="ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E3B95B" stop-opacity=".35"></stop><stop offset="1" stop-color="#E3B95B" stop-opacity="0"></stop></linearGradient></defs>
-                        <path id="area" fill="url(#ag)" d="M12,138 L308,20 L308,138 Z"></path>
-                        <polyline id="plot" fill="none" stroke="#E3B95B" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" points="12,138 308,20"></polyline>
-                        <line id="costLine" stroke="#F4F0E6" stroke-opacity=".7" stroke-width="1.6" stroke-dasharray="6 6" stroke-linecap="round" x1="12" x2="308" y1="135" y2="135"></line>
-                        <line id="base" stroke="rgba(255,255,255,.18)" stroke-width="1.5" x1="12" x2="308" y1="138" y2="138"></line>
-                        <circle id="dot" r="6" fill="#FFF6DD" stroke="#E3B95B" stroke-width="3" cx="12" cy="138" visibility="hidden"></circle>
+                        <g id="chartGrid"></g>
+                        <path id="area" fill="url(#ag)" d="M84,184 L348,20 L348,184 Z"></path>
+                        <polyline id="plot" fill="none" stroke="#E3B95B" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" points="84,184 348,20"></polyline>
+                        <line id="costLine" stroke="#F4F0E6" stroke-opacity=".7" stroke-width="1.6" stroke-dasharray="6 6" stroke-linecap="round" x1="84" x2="348" y1="110" y2="110"></line>
+                        <line id="base" stroke="rgba(255,255,255,.18)" stroke-width="1.5" x1="84" x2="348" y1="184" y2="184"></line>
+                        <circle id="dot" r="6" fill="#FFF6DD" stroke="#E3B95B" stroke-width="3" cx="84" cy="110" visibility="hidden"></circle>
+                        <g id="chartYLabels"></g>
+                        <g id="chartXLabels"></g>
+                        <text id="payLabel" class="pay-label" visibility="hidden"></text>
                     </svg>
-                    <p class="note">Золотая линия — накопленный эффект за вычетом вложений, пунктир — ноль. Точка — момент, когда линия пересекает ноль: проект окупился.</p>
+                    <p class="chart-total"><span>Чистая выгода за 12 мес.</span><strong id="chartYear">—</strong></p>
+                    <p class="note">По горизонтали — месяцы, по вертикали — накопленный эффект за вычетом вложений. Пересечение пунктирной линии 0 ₽ показывает срок окупаемости.</p>
                 </div>
                 <p class="disclaimer">Это примерный расчёт по вашим цифрам, не гарантия результата. Точный состав и цену покажет разбор вашего процесса.</p>
             </div>
@@ -770,7 +798,9 @@ function paybackMonths(c,l){c=+c;l=+l;return Number.isFinite(c)&&Number.isFinite
     var pkgsEl = $('#pkgs'), modChips = $('#modChips'), pkgNote = $('#pkgNote'), groupsEl = $('#roiGroups');
     var elPay = $('#payback'), elSub = $('#paySub'), elNet = $('#net'), elYear = $('#year'), elBd = $('#bd'), elAssume = $('#assume');
     var plot = $('#plot'), area = $('#area'), zeroLine = $('#costLine'), dot = $('#dot');
-    var W = 320, H = 160, PL = 12, PR = 12, PT = 20, PB = 22, baseY = H - PB;
+    var grid = $('#chartGrid'), xLabels = $('#chartXLabels'), yLabels = $('#chartYLabels');
+    var payLabel = $('#payLabel'), chartYear = $('#chartYear');
+    var W = 360, H = 224, PL = 84, PR = 12, PT = 18, PB = 40, baseY = H - PB;
 
     function sameSet(a, b) { return a.length === b.length && a.every(function (x) { return b.indexOf(x) >= 0; }); }
     function detectPkg() {
@@ -839,15 +869,46 @@ function paybackMonths(c,l){c=+c;l=+l;return Number.isFinite(c)&&Number.isFinite
         if (hi - lo < 1) hi = lo + 1;
         function X(mm) { return PL + (W - PL - PR) * mm / 12; }
         function Y(vv) { return PT + (baseY - PT) * (hi - vv) / (hi - lo); }
+        function axisRub(value) {
+            var amount = Math.abs(Math.round(value)), text;
+            if (amount >= 1000000) text = (amount / 1000000).toFixed(amount >= 10000000 ? 0 : 1).replace('.', ',') + NB + 'млн';
+            else if (amount >= 10000) text = Math.round(amount / 1000).toLocaleString('ru-RU') + NB + 'тыс.';
+            else text = amount.toLocaleString('ru-RU');
+            return (value > 0 ? '+' : value < 0 ? '−' : '') + text + NB + '₽';
+        }
+        function addLabel(parent, text, x, y, anchor) {
+            var node = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+            node.setAttribute('class', 'axis-label'); node.setAttribute('x', x); node.setAttribute('y', y);
+            node.setAttribute('text-anchor', anchor); node.textContent = text; parent.appendChild(node);
+        }
         var pts = [], i;
         for (i = 0; i <= 12; i++) pts.push(X(i).toFixed(1) + ',' + Y(f(i)).toFixed(1));
-        var y0 = Y(0).toFixed(1);
+        var y0 = Y(0), y0Text = y0.toFixed(1);
         plot.setAttribute('points', pts.join(' '));
-        area.setAttribute('d', 'M' + X(0).toFixed(1) + ',' + y0 + ' L' + pts.join(' L') + ' L' + X(12).toFixed(1) + ',' + y0 + ' Z');
-        zeroLine.setAttribute('y1', y0); zeroLine.setAttribute('y2', y0);
+        area.setAttribute('d', 'M' + X(0).toFixed(1) + ',' + y0Text + ' L' + pts.join(' L') + ' L' + X(12).toFixed(1) + ',' + y0Text + ' Z');
+        zeroLine.setAttribute('y1', y0Text); zeroLine.setAttribute('y2', y0Text);
+        zeroLine.setAttribute('x1', PL); zeroLine.setAttribute('x2', W - PR);
+        var base = $('#base');
+        base.setAttribute('x1', PL); base.setAttribute('x2', W - PR);
+        base.setAttribute('y1', baseY); base.setAttribute('y2', baseY);
+        grid.innerHTML = ''; xLabels.innerHTML = ''; yLabels.innerHTML = '';
+        [hi, 0, lo].filter(function (value, index, values) { return values.indexOf(value) === index; }).forEach(function (value) {
+            var y = Y(value), line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+            line.setAttribute('x1', PL); line.setAttribute('x2', W - PR); line.setAttribute('y1', y); line.setAttribute('y2', y);
+            line.setAttribute('stroke', 'rgba(255,255,255,.1)'); line.setAttribute('stroke-width', '1'); grid.appendChild(line);
+            addLabel(yLabels, axisRub(value), PL - 9, y + 4, 'end');
+        });
+        [[0, 'Старт'], [3, '3 мес.'], [6, '6 мес.'], [9, '9 мес.'], [12, '12 мес.']].forEach(function (tick) {
+            addLabel(xLabels, tick[1], X(tick[0]), H - 11, tick[0] === 0 ? 'start' : tick[0] === 12 ? 'end' : 'middle');
+        });
         if (r.pay !== null && r.pay <= 12) {
-            dot.setAttribute('cx', X(r.pay).toFixed(1)); dot.setAttribute('cy', y0); dot.setAttribute('visibility', 'visible');
-        } else dot.setAttribute('visibility', 'hidden');
+            var payX = X(r.pay), anchor = payX > W - PR - 138 ? 'end' : 'start';
+            dot.setAttribute('cx', payX.toFixed(1)); dot.setAttribute('cy', y0Text); dot.setAttribute('visibility', 'visible');
+            payLabel.textContent = 'Окупаемость: ' + fmtMonth(r.pay);
+            payLabel.setAttribute('x', payX + (anchor === 'end' ? -9 : 9));
+            payLabel.setAttribute('y', y0 > PT + 34 ? y0 - 11 : y0 + 20);
+            payLabel.setAttribute('text-anchor', anchor); payLabel.setAttribute('visibility', 'visible');
+        } else { dot.setAttribute('visibility', 'hidden'); payLabel.setAttribute('visibility', 'hidden'); }
     }
     function bump(el) {
         if (reduce) return;
@@ -866,6 +927,7 @@ function paybackMonths(c,l){c=+c;l=+l;return Number.isFinite(c)&&Number.isFinite
         if (payTxt !== lastPay) { bump(elPay); lastPay = payTxt; }
         elNet.textContent = r.ok ? rub(r.net) : '—';
         elYear.textContent = r.ok ? rub(r.year) : '—';
+        chartYear.textContent = r.ok ? rub(r.year) : '—';
         var li = [];
         li.push(['Проект (середина вилки)', sel.length ? rub(r.price) : '—']);
         li.push(['Выгода в месяц', r.ok ? rub(r.benefit) : '—']);
