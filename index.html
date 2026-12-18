@@ -899,7 +899,8 @@ function paybackMonths(c,l){c=+c;l=+l;return Number.isFinite(c)&&Number.isFinite
             addLabel(yLabels, axisRub(value), PL - 9, y + 4, 'end');
         });
         [[0, 'Старт'], [3, '3 мес.'], [6, '6 мес.'], [9, '9 мес.'], [12, '12 мес.']].forEach(function (tick) {
-            addLabel(xLabels, tick[1], X(tick[0]), H - 11, tick[0] === 0 ? 'start' : tick[0] === 12 ? 'end' : 'middle');
+            var labelX = X(tick[0]) + (tick[0] === 12 ? 8 : 0);
+            addLabel(xLabels, tick[1], labelX, H - 11, tick[0] === 0 ? 'start' : tick[0] === 12 ? 'end' : 'middle');
         });
         if (r.pay !== null && r.pay <= 12) {
             var payX = X(r.pay), anchor = payX > W - PR - 138 ? 'end' : 'start';
